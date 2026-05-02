@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="tab-crusher — ブラウザタブを討伐！タブ整理がゲームになるPWA。タブを閉じてモンスターを倒せ！">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tab Crusher">
+    <title>Tab Crusher 🗡️</title>
+
+    <!-- Skip link -->
+    <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e74c3c'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-family='sans-serif'%3E🗡%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e74c3c'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-family='sans-serif'%3E🗡%3C/text%3E%3C/svg%3E">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="main-content">
+        <header>
+            <h1>Tab Crusher</h1>
+            <p class="subtitle">タブを閉じてモンスターを討伐せよ！</p>
+        </header>
+
+        <main>
+            <!-- Monster Display -->
+            <div class="monster-area">
+                <div id="monster-sprite" class="monster-sprite">👾</div>
+                <div class="monster-info">
+                    <div id="monster-name" class="monster-name">開タブモンスター</div>
+                    <div class="monster-stats">
+                        <span>HP: <span id="monster-hp">0</span></span>
+                        <span>ATK: <span id="monster-atk">0</span></span>
+                    </div>
+                    <div class="hp-bar"><div id="hp-fill" class="hp-fill" style="width:0%"></div></div>
+                </div>
+            </div>
+
+            <!-- Tab Counter -->
+            <div class="tab-counter">
+                <span class="tab-label">開きタブ</span>
+                <span id="tab-count" class="tab-count">0</span>
+                <span class="tab-label">体</span>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions">
+                <button id="sim-add-tab" class="btn btn-danger">➕ タブを開く</button>
+                <button id="sim-close-tab" class="btn btn-primary">🗡️ タブを閉じる！</button>
+                <button id="sim-add-5" class="btn btn-secondary">➕5 一気に開く</button>
+                <button id="sim-close-all" class="btn btn-warning">⚡ 一斉閉じ</button>
+            </div>
+
+            <!-- Dungeon Mode -->
+            <div id="dungeon-section" class="dungeon-section">
+                <h2>⚔️ ダンジョンモード</h2>
+                <p class="dungeon-desc">制限時間内に連続タブ閉じ！ハイスコアを狙え！</p>
+                <div class="dungeon-stats">
+                    <span>⏱ <span id="dungeon-timer">30</span>s</span>
+                    <span>🔥 <span id="dungeon-combo">0</span>連続</span>
+                    <span>🏆 <span id="dungeon-highscore">0</span></span>
+                </div>
+                <button id="dungeon-start-btn" class="btn btn-gold">🏰 ダンジョン開始</button>
+            </div>
+
+            <!-- Level & Stats -->
+            <div class="player-stats">
+                <div class="stat-card">
+                    <span class="stat-value" id="player-level">1</span>
+                    <span class="stat-label">Lv</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="player-exp">0</span>
+                    <span class="stat-label">EXP</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="next-level-exp">100</span>
+                    <span class="stat-label">次Lvまで</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="total-slain">0</span>
+                    <span class="stat-label">討伐数</span>
+                </div>
+            </div>
+
+            <!-- Exp bar -->
+            <div class="exp-bar-container">
+                <div id="exp-fill" class="exp-fill" style="width:0%"></div>
+            </div>
+
+            <!-- Title -->
+            <div class="title-display" id="title-display" aria-live="polite">👤 ルーキー</div>
+
+            <!-- Stats Dashboard -->
+            <div class="dashboard" role="region" aria-label="統計">
+                <h2>📊 統計</h2>
+                <div class="dash-grid">
+                    <div><span class="dash-label">今日閉じた</span><span id="today-closed" class="dash-value">0</span></div>
+                    <div><span class="dash-label">今週閉じた</span><span id="week-closed" class="dash-value">0</span></div>
+                    <div><span class="dash-label">累計討伐</span><span id="total-closed" class="dash-value">0</span></div>
+                    <div><span class="dash-label">最高コンボ</span><span id="max-combo" class="dash-value">0</span></div>
+                </div>
+            </div>
+
+            <!-- Hit effect -->
+            <div id="hit-effect" class="hit-effect"></div>
+        </main>
+
+        <!-- Donation -->
+        <div class="donation" aria-label="サポート">
+            <p>☕ 気に入ったらサポートお願いします</p>
+            <div class="donation-buttons">
+                <a href="https://ko-fi.com/jun256" target="_blank" rel="noopener noreferrer" class="donation-btn kofi" aria-label="Ko-fiでサポート（新しいタブ）">☕ Ko-fi</a>
+                <a href="https://www.buymeacoffee.com/jun256" target="_blank" rel="noopener noreferrer" class="donation-btn bmc" aria-label="Buy Me a Coffeeでサポート（新しいタブ）">❤️ Buy Me a Coffee</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

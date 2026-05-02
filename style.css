@@ -1,0 +1,308 @@
+/* ===== Tab Crusher — タブ討伐RPG ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Focus & accessibility */
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+::selection {
+    background: rgba(52,152,219,0.3);
+    color: #fff;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    background: var(--blue);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 0 0 8px 8px;
+    z-index: 10000;
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.2s;
+    font-size: 0.9rem;
+}
+.skip-link:focus { top: 0; }
+
+:root {
+    --bg: #0f0f1a;
+    --surface: #1a1a2e;
+    --surface2: #16213e;
+    --text: #f0e6d3;
+    --text-muted: #8892a0;
+    --red: #e74c3c;
+    --red-glow: rgba(231,76,60,0.4);
+    --blue: #3498db;
+    --blue-glow: rgba(52,152,219,0.4);
+    --gold: #f1c40f;
+    --gold-glow: rgba(241,196,15,0.4);
+    --green: #2ecc71;
+    --purple: #9b59b6;
+    --radius: 12px;
+    --transition: 0.3s ease;
+}
+
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(231,76,60,0.05) 0%, transparent 70%);
+}
+
+.container {
+    max-width: 440px;
+    width: 100%;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-top: 8px;
+}
+
+h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    background: linear-gradient(135deg, #e74c3c, #f39c12);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+    letter-spacing: 2px;
+}
+
+.subtitle { font-size: 0.85rem; color: var(--text-muted); }
+
+/* Monster */
+.monster-area {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    border: 1px solid rgba(231,76,60,0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.monster-sprite {
+    font-size: clamp(3rem, 15vw, 5rem);
+    transition: transform 0.15s;
+    line-height: 1.2;
+}
+
+.monster-sprite.hit {
+    animation: monsterHit 0.3s ease;
+}
+
+@keyframes monsterHit {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.3) rotate(-10deg); }
+    50% { transform: scale(0.9) rotate(5deg); }
+    75% { transform: scale(1.1) rotate(-5deg); }
+}
+
+.monster-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; color: var(--gold); }
+.monster-stats { display: flex; gap: 16px; justify-content: center; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; }
+
+.hp-bar {
+    width: 100%;
+    height: 10px;
+    background: #2c2c3e;
+    border-radius: 5px;
+    overflow: hidden;
+}
+.hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), #f39c12);
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+/* Tab counter */
+.tab-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+}
+.tab-label { color: var(--text-muted); font-size: 0.9rem; }
+.tab-count {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--red);
+    font-family: 'Press Start 2P', monospace;
+    min-width: 60px;
+    text-align: center;
+}
+
+/* Actions */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.btn {
+    flex: 1;
+    min-width: calc(50% - 4px);
+    padding: 12px 8px;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+.btn:active { transform: scale(0.95); }
+.btn-primary { background: var(--blue); color: #fff; box-shadow: 0 2px 12px var(--blue-glow); }
+.btn-primary:hover { background: #2980b9; transform: translateY(-2px); }
+.btn-danger { background: var(--red); color: #fff; box-shadow: 0 2px 12px var(--red-glow); }
+.btn-danger:hover { background: #c0392b; transform: translateY(-2px); }
+.btn-secondary { background: var(--purple); color: #fff; box-shadow: 0 2px 12px rgba(155,89,182,0.3); }
+.btn-secondary:hover { background: #8e44ad; transform: translateY(-2px); }
+.btn-warning { background: var(--gold); color: #1a1a2e; box-shadow: 0 2px 12px var(--gold-glow); }
+.btn-warning:hover { background: #d4ac0d; transform: translateY(-2px); }
+.btn-gold { background: linear-gradient(135deg, var(--gold), #e67e22); color: #1a1a2e; box-shadow: 0 2px 16px var(--gold-glow); width: 100%; margin-top: 8px; }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px var(--gold-glow); }
+.btn:hover { transition: transform 0.15s, box-shadow 0.2s; }
+
+/* Dungeon */
+.dungeon-section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    text-align: center;
+    border: 1px solid rgba(241,196,15,0.2);
+}
+.dungeon-section h2 { font-size: 1rem; color: var(--gold); margin-bottom: 4px; }
+.dungeon-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+.dungeon-stats { display: flex; justify-content: center; gap: 20px; font-size: 0.9rem; margin-bottom: 4px; }
+
+/* Player stats */
+.player-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.stat-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 12px 4px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.04);
+}
+.stat-value { display: block; font-size: 1.3rem; font-weight: 900; color: var(--gold); font-family: 'Press Start 2P', monospace; }
+.stat-label { font-size: 0.6rem; color: var(--text-muted); margin-top: 4px; }
+
+.exp-bar-container {
+    width: 100%;
+    height: 8px;
+    background: #2c2c3e;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+.exp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #f39c12);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.title-display {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--purple);
+    margin-bottom: 16px;
+    font-weight: 700;
+}
+
+/* Dashboard */
+.dashboard {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+}
+.dashboard h2 { font-size: 0.9rem; margin-bottom: 12px; color: var(--blue); }
+.dash-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.dash-grid > div { display: flex; justify-content: space-between; padding: 6px 10px; background: rgba(255,255,255,0.03); border-radius: 6px; }
+.dash-label { font-size: 0.8rem; color: var(--text-muted); }
+.dash-value { font-weight: 700; color: var(--text); font-size: 0.9rem; }
+
+/* Hit effect overlay */
+.hit-effect {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(231,76,60,0.15), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 100;
+}
+.hit-effect.active { opacity: 1; }
+
+/* Donation */
+.donation { text-align: center; padding: 20px 16px; margin-bottom: 20px; background: var(--surface); border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.04); transition: border-color 0.2s; }
+.donation:hover { border-color: rgba(41,171,224,0.2); }
+.donation p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; }
+.donation-buttons { display: flex; gap: 12px; justify-content: center; }
+.donation-btn {
+    padding: 10px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.donation-btn:hover {
+    transform: translateY(-2px);
+}
+.donation-btn.kofi {
+    background: #29abe0;
+    color: #fff;
+}
+.donation-btn.kofi:hover {
+    background: #1e8cb8;
+    box-shadow: 0 4px 12px rgba(41,171,224,0.3);
+}
+.donation-btn.bmc {
+    background: #ff813f;
+    color: #fff;
+}
+.donation-btn.bmc:hover {
+    background: #e66d2e;
+    box-shadow: 0 4px 12px rgba(255,129,63,0.3);
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+    .actions { flex-direction: column; }
+    .btn { min-width: 100%; }
+    .player-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .hp-fill, .exp-fill { transition: none; }
+    .monster-sprite.hit { animation: none; }
+}
